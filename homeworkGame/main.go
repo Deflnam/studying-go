@@ -1,9 +1,24 @@
 package main
 
-/*
-	код писать в этом файле
-	наверняка у вас будут какие-то структуры с методами, глобальные переменные ( тут можно ), функции
-*/
+type Player struct {
+	room      string
+	inventory map[string]bool
+	worn      map[string]bool
+}
+
+type Room struct {
+	name       string
+	transition map[string]*Room
+	objects    map[string]string
+}
+
+type Door struct {
+	open bool
+}
+
+var player Player
+var rooms map[string]*Room
+var door Door
 
 func main() {
 	/*
